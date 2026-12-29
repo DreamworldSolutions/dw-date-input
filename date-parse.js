@@ -82,7 +82,9 @@ const sortKnownFormats = [
 
 const parseDate = (value, format) => {
   // Company format first, so 10/13/2026 can't pass as MM/DD in a DD/MM company and roll over to January.
-  const normalized = value.replace(/\s*[\/-]\s*/g, format.charAt(2));
+  const normalized = value
+  .replace(/\s*[\/-]\s*/g, format.charAt(2))
+  .replace(/\b\d\b/g, '0$&');
   if(dayjs(normalized, format, true).isValid()) {
     return normalized;
   }
