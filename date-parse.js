@@ -89,6 +89,12 @@ const parseDate = (value, format) => {
     return normalized;
   }
 
+  // No year typed: keep the company's day/month order, so 1/12 is 1 December in a DD/MM company, not 12 January.
+  const currentYearDate = `${normalized}${format.charAt(2)}${dayjs().get('year')}`;
+  if(dayjs(currentYearDate, format, true).isValid()) {
+    return currentYearDate;
+  }
+
   const unambiguous = dayjs(value, knownFormats.filter(f => /^YYYY|MMM/.test(f)), true);
   if(unambiguous.isValid()) {
     return unambiguous.format(format);
